@@ -1,17 +1,8 @@
 
 <!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FindIt — Campus Lost & Found</title>
+<?= $this->extend('layouts/main') ?>
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<?= $this->section('styles') ?>
     <style>
         :root {
             --sapphire: #3C507D;
@@ -237,25 +228,10 @@
             .section-title { font-size: 23px; }
         }
     </style>
-</head>
+<?= $this->endSection() ?>
 
-<body>
+<?= $this->section('content') ?>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-    <div class="container">
-        <a href="/" class="brand">findit<span>.</span></a>
-
-        <div class="d-flex align-items-center gap-3">
-            <a href="#reports" class="nav-link">Explore</a>
-            <a href="#how" class="nav-link d-none d-sm-block">How It Works</a>
-            <span class="btn-primary-custom opacity-50"
-                  title="Fitur login akan dibuat pada tahap berikutnya">
-                Login
-            </span>
-        </div>
-    </div>
-</nav>
 
 <main class="container">
 
@@ -276,7 +252,7 @@
                     dan membantu orang lain menemukan miliknya.
                 </p>
 
-                <a href="#reports" class="btn-gold">
+                <a href="<?= site_url('explore') ?>" class="btn-gold">
                     Explore Reports &rarr;
                 </a>
             </div>
@@ -393,14 +369,5 @@
 
 </main>
 
-<!-- FOOTER -->
-<footer>
-    <div class="container d-flex flex-wrap justify-content-between gap-2">
-        <strong>findit.</strong>
-        <span>Every item deserves to be found.</span>
-        <span>PBKK • CodeIgniter 4</span>
-    </div>
-</footer>
 
-</body>
-</html>
+<?= $this->endSection() ?>

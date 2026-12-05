@@ -3,4 +3,5 @@
 **/obj/
 *.user
 *.suo
-
+# Independent TIKETIN repository
+/Kuis/tiketin/

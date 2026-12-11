@@ -1,69 +1,48 @@
-# CodeIgniter 4 Application Starter
+# ShopEase – Tugas 10 PBKK
 
-## What is CodeIgniter?
+ShopEase merupakan prototipe toko online berbasis CodeIgniter 4. Tugas ini berfokus pada penerapan routing, controller, dan view pada landing page dan navigasi halaman publik.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Fitur
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+- Beranda dengan banner, kategori, produk terlaris, dan produk terbaru.
+- Katalog dengan pencarian, filter kategori, dan pengurutan harga.
+- Detail produk berdasarkan slug, halaman About dan Contact.
+- Layout responsif dan komponen kartu produk yang dapat digunakan ulang.
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+Data produk berupa array contoh di controller; tidak ada database, autentikasi, transaksi atau pembayaran pada versi ini. Ilustrasi produk berupa SVG lokal. Bootstrap dimuat dari CDN; CSS utama tersedia secara lokal.
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+## Teknologi
 
-## Installation & updates
+PHP, CodeIgniter 4, Bootstrap 5, HTML, CSS, dan SVG.
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+## Menjalankan aplikasi
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+Dari folder project CI4 (`Tugas10`):
 
-## Setup
+```bash
+composer install
+php spark serve --port 8081
+```
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+Salin `env` menjadi `.env` bila belum ada, lalu set `CI_ENVIRONMENT = development` dan `app.baseURL = 'http://localhost:8081/'`. Buka http://localhost:8081/.
 
-## Important Change with index.php
+## Routing
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+| Method | URL | Controller | Named route |
+| --- | --- | --- | --- |
+| GET | / | HomeController::index | home |
+| GET | /catalog | HomeController::catalog | catalog |
+| GET | /product/(:segment) | HomeController::detail | product.detail |
+| GET | /about | HomeController::about | about |
+| GET | /contact | HomeController::contact | contact |
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+Routing didefinisikan di `app/Config/Routes.php`. Controller menerima request, mengolah data contoh dan mengirim data ke view. View menggunakan layout `layouts/store.php` dan komponen `components/product_card.php`. URL dihasilkan dengan `url_to()` berdasarkan nama route.
 
-**Please** read the user guide for a better explanation of how CI4 works!
+## Pengujian lokal
 
-## Repository Management
+Jalankan `php spark routes`, buka setiap halaman melalui browser, coba pencarian dan filter, serta pastikan slug yang tidak dikenal mengembalikan 404. Periksa tampilan pada ukuran desktop dan mobile. Hasil pengujian browser dan screenshot dapat ditambahkan setelah aplikasi dijalankan.
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+## Referensi
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
-
-## Server Requirements
-
-PHP version 8.2 or higher is required, with the following extensions installed:
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+- [MVC dan Routing CI – materi dosen](https://fajarbaskoro.blogspot.com/2021/05/mvc-dan-routing-ci.html)
+- PRD, Studi Kasus, dan Hands-On Lab ShopEase CodeIgniter 4.

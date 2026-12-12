@@ -5,3 +5,5 @@
 *.suo
 # Independent TIKETIN repository
 /Kuis/tiketin/
+# Independent repository
+/JobSeek/
